@@ -1,0 +1,230 @@
+/* Main Aptitude Container */
+.aptitude-container {
+    min-height: 100vh;
+    padding: 2rem;
+    background: #ffffff; /* White background */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Question Box */
+.question-box {
+    background: #f8f9fa; /* Light gray for better contrast */
+    padding: 2rem;
+    border-radius: 12px;
+    width: 100%;
+    max-width: 800px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    border: 1px solid #e0e0e0;
+    color: #1a1a1a; /* Dark text */
+    animation: fadeInUp 0.5s ease;
+}
+
+/* Question Header */
+.question-header {
+    margin-bottom: 2rem;
+}
+
+.question-header h2 {
+    color: #2d5af1; /* BVRIT Blue */
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
+}
+
+/* Category & Difficulty */
+.question-meta {
+    display: flex;
+    gap: 1rem;
+    color: #5a5a5a;
+}
+
+.category, .difficulty {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    background: #eef2ff; /* Light blue */
+    border-radius: 8px;
+    font-size: 0.9rem;
+}
+
+.difficulty-easy { color: #0f9d58; }
+.difficulty-medium { color: #f4b400; }
+.difficulty-hard { color: #db4437; }
+
+/* Options */
+.options-container {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.option-button {
+    padding: 1rem 1.5rem;
+    background: #ffffff;
+    border: 1px solid #dcdcdc;
+    border-radius: 8px;
+    color: #1a1a1a;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-align: left;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.option-marker {
+    color: #2d5af1; /* Blue */
+    font-weight: 600;
+}
+
+.option-button:hover {
+    background: #e9ecef;
+    transform: translateY(-2px);
+}
+
+.option-button.selected {
+    background: #2d5af1;
+    color: white;
+    border-color: #2d5af1;
+}
+
+/* Submit Button */
+.submit-button {
+    width: 100%;
+    padding: 1rem;
+    border: none;
+    border-radius: 8px;
+    background: #28a745;
+    color: white;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.submit-button:hover:not(:disabled) {
+    background: #218838;
+    transform: translateY(-2px);
+}
+
+.submit-button:disabled {
+    background: rgba(40, 167, 69, 0.5);
+    cursor: not-allowed;
+}
+
+.submit-button.correct {
+    background: #10b981;
+}
+
+.submit-button.incorrect {
+    background: #db4437;
+}
+
+/* Feedback Section */
+.feedback-section {
+    margin-top: 2rem;
+    padding: 1.5rem;
+    border-radius: 8px;
+    animation: fadeIn 0.3s ease;
+}
+
+.feedback-section.success {
+    background: rgba(16, 185, 129, 0.1);
+}
+
+.feedback-section.error {
+    background: rgba(239, 68, 68, 0.1);
+}
+
+.success-text {
+    color: #10b981;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.error-text {
+    color: #db4437;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+/* Explanation */
+.explanation {
+    margin-top: 1.5rem;
+    padding: 1.5rem;
+    background: #f8f9fa;
+    border-radius: 8px;
+}
+
+.explanation h3 {
+    color: #2d5af1;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+/* Loading and Error States */
+.loading-container,
+.error-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    color: #2d5af1;
+    gap: 1rem;
+    background: #ffffff;
+}
+
+.error-container {
+    color: #db4437;
+}
+
+/* Animations */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .aptitude-container {
+        padding: 1rem;
+    }
+
+    .question-box {
+        padding: 1.5rem;
+    }
+
+    .question-meta {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    .option-button {
+        padding: 0.75rem 1rem;
+    }
+}

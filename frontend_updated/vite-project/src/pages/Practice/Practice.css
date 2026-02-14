@@ -1,0 +1,266 @@
+/* Full Page Layout */
+.practice-container {
+    display: flex;
+    min-height: 100vh;
+    /* Light background */
+    background: #FAFAFA;
+    /* Darker text for contrast */
+    color: #333;
+}
+
+/* Left Sidebar */
+.left-sidebar {
+    width: 20vw;
+    background: #FFFFFF; /* White sidebar */
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    border-right: 1px solid #DDD;
+}
+
+.left-sidebar button {
+    width: 100%;
+    padding: 1rem;
+    font-size: 1rem;
+    font-weight: 600;
+    border: none;
+    border-radius: 8px;
+    background: #F7F7F7; 
+    color: #666; 
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.left-sidebar button:hover {
+    /* Light teal hover */
+    background: #A0D3CE;
+    transform: translateY(-2px);
+}
+
+.left-sidebar button.active {
+    /* Active state = teal from BVRIT’s “B” */
+    background: #68B4AC;
+    color: #FFFFFF;
+}
+
+/* Right Section */
+.right-section {
+    flex: 1;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    width: 80vw;
+}
+
+/* Categories Container */
+.categories-container {
+    background: #FFFFFF;
+    border-radius: 12px;
+    padding: 0.5rem;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.categories-scroll {
+    display: flex;
+    gap: 0.5rem;
+    padding: 0.5rem;
+    overflow-x: auto;
+}
+
+.categories-scroll::-webkit-scrollbar {
+    height: 4px;
+    display: none; /* Hide scrollbar */
+}
+
+.categories-scroll::-webkit-scrollbar-track {
+    background: #F0F0F0;
+}
+
+.categories-scroll::-webkit-scrollbar-thumb {
+    /* Teal scroll thumb */
+    background: #68B4AC;
+    border-radius: 4px;
+}
+
+.categories-scroll button {
+    padding: 0.5rem 1rem;
+    border: none;
+    border-radius: 6px;
+    background: #F7F7F7;
+    color: #666;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+    font-family: 'Inter', system-ui, sans-serif;
+}
+
+.categories-scroll button:hover {
+    background: #A0D3CE; /* Light teal hover */
+    color: #333;         /* Darken text on hover */
+}
+
+.categories-scroll button.active {
+    background: #68B4AC; /* Teal active */
+    color: #FFFFFF;
+}
+
+/* Problems Container */
+.problems-container {
+    background: #FFFFFF;
+    border-radius: 12px;
+    overflow: auto;
+}
+
+.problems-container table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.problems-container th {
+    /* Slight teal highlight for table header */
+    background: #A0D3CE;
+    color: #333;
+    font-weight: 600;
+    padding: 1rem;
+    text-align: left;
+}
+
+.problems-container td {
+    padding: 1rem;
+    border-bottom: 1px solid #EEE;
+}
+
+.problems-container tbody tr {
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+#problem-title {
+    color: #333;
+}
+
+.problems-container tbody tr:hover {
+    /* Row hover highlight */
+    background: #A0D3CE;
+}
+
+/* Difficulty Levels (mapped to BVRIT palette) */
+.difficulty-easy {
+    /* Green from “I” */
+    color: #4CAF50;
+    font-weight: 600;
+}
+
+.difficulty-medium {
+    /* Orange from “R” */
+    color: #F59E0B;
+    font-weight: 600;
+}
+
+.difficulty-hard {
+    /* Purple for “hard” */
+    color: #9C27B0;
+    font-weight: 600;
+}
+
+/* Status */
+.solved {
+    color: #4CAF50;
+    font-weight: 600;
+}
+
+.solved::after {
+    content: " ✓";
+}
+
+/* Loading State */
+.loading-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    /* Use teal for loading text */
+    color: #68B4AC;
+}
+
+.error-message {
+    color: #ef4444;
+    text-align: center;
+    padding: 2rem;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .practice-container {
+        flex-direction: column;
+    }
+
+    .left-sidebar {
+        width: 100%;
+        border-right: none;
+        border-bottom: 1px solid #DDD;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        padding: 10px 20px;
+    }
+
+    .left-sidebar button {
+        width: 45%;
+        height: 36px;
+        padding: 0%;
+    }
+}
+
+@media (max-width: 768px) {
+    .right-section {
+        padding: 10px;
+        width: 100%;
+        gap: 1rem;
+    }
+
+    .problems-container th,
+    .problems-container td {
+        padding: 0.75rem;
+        font-size: 11px;
+    }
+}
+
+/* Pagination */
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 20px;
+    gap: 8px;
+}
+
+.pagination-button {
+    padding: 8px 16px;
+    border: 1px solid #ddd;
+    background-color: #ffffff;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+}
+
+.pagination-button:hover {
+    background-color: #f0f0f0;
+}
+
+.pagination-button.active {
+    /* Teal active page */
+    background-color: #68B4AC;
+    color: #ffffff;
+    border-color: #68B4AC;
+}
+
+.pagination-button:disabled {
+    background-color: #f0f0f0;
+    cursor: not-allowed;
+    opacity: 0.6;
+}

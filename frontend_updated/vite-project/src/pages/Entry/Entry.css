@@ -1,0 +1,211 @@
+/* Overall Entry Container */
+.entry-container {
+  min-height: 100vh;
+  background: #ffffff; /* Clean white background */
+  color: #333;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  padding: 2rem;
+}
+
+/* Main Content */
+.entry-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  width: 100%;
+  max-width: 1200px;
+}
+
+/* Text Section */
+.entry-text {
+  flex: 1;
+}
+
+.entry-text h1 {
+  font-size: 3rem;
+  color: #004aad; /* BVRIT Blue */
+  margin-bottom: 1rem;
+}
+
+.entry-text p {
+  font-size: 1.25rem;
+  margin-bottom: 2rem;
+  line-height: 1.6;
+}
+
+/* Get Started Button */
+.get-started-btn {
+  background: #004aad;
+  color: white;
+  border: none;
+  padding: 0.75rem 2rem;
+  font-size: 1.1rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.3s ease, transform 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.get-started-btn:hover {
+  background: #00337a;
+  transform: translateY(-2px);
+}
+
+.btn-arrow {
+  font-size: 1.2rem;
+}
+
+/* Image Section & Floating Shapes */
+.entry-image {
+  flex: 1;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.floating-shapes {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.shape {
+  position: absolute;
+  font-size: 3rem;
+  animation: float 6s ease-in-out infinite;
+  opacity: 0.9;
+}
+
+/* Individual shape positions (customize as needed) */
+.shape.shape-1 {
+  top: 10%;
+  left: 15%;
+  animation-delay: 0s;
+}
+.shape.shape-2 {
+  top: 30%;
+  right: 10%;
+  animation-delay: 1s;
+}
+.shape.shape-3 {
+  bottom: 20%;
+  left: 20%;
+  animation-delay: 2s;
+}
+.shape.shape-4 {
+  bottom: 10%;
+  right: 15%;
+  animation-delay: 3s;
+}
+
+/* Floating animation */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-15px); }
+}
+
+/* Modal Overlay */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
+}
+
+/* Modal Content */
+.modal-content {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 2rem;
+  max-width: 500px;
+  width: 90%;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+  position: relative;
+}
+
+/* Modal Close Button */
+.modal-close-btn {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.close-btn {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: #004aad;
+  transition: transform 0.3s ease;
+}
+
+.close-btn:hover {
+  transform: translateY(-2px);
+}
+
+/* Modal Header */
+.modal-header h2 {
+  color: #004aad;
+  font-size: 1.8rem;
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+
+/* Modal Body */
+.modal-body {
+  font-size: 1rem;
+}
+
+/* Switch Form */
+.switch-form {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.switch-btn {
+  background: none;
+  border: none;
+  color: #004aad;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.switch-btn:hover {
+  color: #00337a;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .entry-content {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .entry-text h1 {
+    font-size: 2.5rem;
+  }
+  
+  .entry-text p {
+    font-size: 1rem;
+  }
+  
+  .floating-shapes {
+    display: none;
+  }
+}

@@ -1,0 +1,78 @@
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #ffffff; /* White Background */
+  color: #333; /* Dark text */
+  padding: 10px 20px;
+  height: 70px;
+  width: 100%;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.15); /* Light black border at bottom */
+}
+
+.navbar-small-device {
+  display: none;
+}
+
+@media(max-width:768px){
+  .navbar-small-device {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #ffffff;
+    color: #333;
+    padding: 10px 20px;
+    height: 70px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.15);
+  }
+  .navbar {
+    display: none;
+  }
+}
+
+.navbar-logo {
+  font-size: 24px;
+  font-weight: bold;
+  color: #004aad;
+}
+
+.navbar-links {
+  display: flex;
+  gap: 20px;
+}
+
+.navbar-links a,
+.navbar-profile a {
+  color: #333;
+  text-decoration: none;
+  font-size: 18px;
+  transition: 0.3s;
+}
+
+.navbar-links a:hover,
+.navbar-profile a:hover {
+  color: #ffcc00;
+}
+
+.navbar-profile {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+}
+
+.logout-btn {
+  background: #dc3545;
+  color: white;
+  border: none;
+  padding: 8px 15px;
+  cursor: pointer;
+  font-size: 16px;
+  border-radius: 5px;
+  transition: 0.3s;
+}
+
+.logout-btn:hover {
+  background: #c82333;
+}

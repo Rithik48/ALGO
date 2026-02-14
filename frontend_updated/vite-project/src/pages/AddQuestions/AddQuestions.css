@@ -1,0 +1,214 @@
+/* General Container */
+.add-questions-container {
+    min-height: 100vh;
+    padding: 2rem;
+    background: #f8f9fa;
+    color: #333;
+}
+
+/* Heading */
+.add-questions-container h2 {
+    color: #004aad;
+    font-size: 2rem;
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+/* Selection Section */
+.selection {
+    background: #ffffff;
+    border: 2px solid black; /* Black Border */
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    display: flex;
+    align-items: center;
+}
+
+.selection label {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #004aad;
+    margin-right: 1rem;
+}
+
+.selection select {
+    padding: 0.75rem 1.5rem;
+    font-size: 1rem;
+    border: 2px solid black;
+    border-radius: 8px;
+    background: white;
+    color: #333;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.selection select:hover {
+    background: #ffcc00;
+    color: black;
+}
+
+.selection select:focus {
+    border: 2px solid #004aad;
+    background: #e6f2ff;
+    outline: none;
+}
+
+/* Question Form */
+.question-form {
+    background: white;
+    border: 2px solid black;
+    border-radius: 12px;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.question-form input,
+.question-form select,
+.question-form textarea {
+    width: 100%;
+    padding: 1rem;
+    border: 2px solid black;
+    border-radius: 8px;
+    background: white;
+    color: #333;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+
+.question-form input:focus,
+.question-form select:focus,
+.question-form textarea:focus {
+    border-color: #004aad;
+    background: #e6f2ff;
+    outline: none;
+}
+
+.question-form textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+/* Add Question Button (Green) */
+.question-form .add-btn {
+    background: #28a745; /* Green */
+    color: white;
+    border: 2px solid black; /* Black Border */
+    border-radius: 8px;
+    font-size: inherit; /* Keep original size */
+    font-weight: inherit;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.question-form .add-btn:hover {
+    background: #218838;
+    transform: translateY(-2px);
+}
+
+/* Delete Section */
+.delete-section {
+    background: white;
+    border: 2px solid black;
+    border-radius: 12px;
+    padding: 2rem;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.delete-section h3 {
+    color: #004aad;
+    margin-bottom: 1.5rem;
+    font-size: 1.5rem;
+}
+
+.delete-section-input {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.delete-section input {
+    width: calc(100% - 120px);
+    padding: 1rem;
+    border: 2px solid black;
+    border-radius: 8px;
+    background: white;
+    color: #333;
+    margin-right: 1rem;
+}
+
+/* Delete Question Button (Red) */
+.delete-section .delete-btn {
+    background: #dc3545; /* Red */
+    color: white;
+    border: 2px solid black; /* Black Border */
+    border-radius: 8px;
+    font-size: inherit; /* Keep original size */
+    font-weight: inherit;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.delete-section .delete-btn:hover {
+    background: #c82333;
+    transform: translateY(-2px);
+}
+
+/* Loading State */
+.loading-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    color: #004aad;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .add-questions-container {
+        padding: 1rem;
+    }
+
+    .delete-section input {
+        width: 100%;
+        margin-right: 0;
+        margin-bottom: 1rem;
+    }
+
+    .delete-section button {
+        width: 100%;
+    }
+
+    .delete-section-input {
+        flex-direction: column;
+    }
+
+    .question-form {
+        padding: 14px;
+    }
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.question-form, .delete-section {
+    animation: fadeIn 0.5s ease-out;
+}
+
+textarea {
+    font-family: 'Inter', system-ui, sans-serif;
+}
